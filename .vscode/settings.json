@@ -1,0 +1,62 @@
+{
+  // ==== 通用编辑体验 ====
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.wordWrap": "bounded",
+  "editor.wordWrapColumn": 90,
+  "files.eol": "\n",
+
+  // ==== 保存时自动格式化 & 自动修复 ====
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.fixAll.eslint": "explicit"
+  },
+
+  // ==== 使用 Prettier 作为默认格式化器 ====
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+
+  // 针对 JS/TS/React 明确使用 Prettier
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  // ==== ESLint 集成（配合 eslint.config.mjs Flat Config） ====
+  "eslint.useFlatConfig": true,
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+  "eslint.runtime": "node",
+
+  // ==== Tailwind CSS 体验优化 ====
+  "tailwindCSS.emmetCompletions": true,
+  "tailwindCSS.experimental.classRegex": [
+    "clsx\\(([^)]*)\\)",
+    "cva\\(([^)]*)\\)",
+    "cn\\(([^)]*)\\)"
+  ],
+
+  // ==== TypeScript 小习惯（可改） ====
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+
+  // ==== 避免自动生成的文件被改格式 ====
+  "[jsonc]": {
+    "editor.formatOnSave": true
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "other": false,
+      "comments": false,
+      "strings": false
+    }
+  }
+}

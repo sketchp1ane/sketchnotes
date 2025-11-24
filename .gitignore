@@ -1,41 +1,52 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
+# === Node / Next.js 基础 ===
+node_modules
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+package-lock.json.*
+pnpm-lock.yaml.*
+yarn.lock.*
 
-# env files (can opt-in for committing if needed)
-.env*
+# 输出目录
+.next
+out
+build
+dist
 
-# vercel
-.vercel
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# typescript
+# === OS / 编辑器 ===
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# IDE
+.idea
+*.swp
+
+# === 其他临时文件 ===
+*.log
+*.tmp
+*.temp
+*.pid
+*.seed
+*.pid.lock
+
+# === TypeScript / 编译产物 ===
 *.tsbuildinfo
-next-env.d.ts
+
+# === 你不想提交的杂项文件（按需追加） ===
+# screenshots/
+# notes/
