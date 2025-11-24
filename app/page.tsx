@@ -1,32 +1,9 @@
 // app/page.tsx
-import { HomeHero } from '@/components/home/hero';
-import { FocusTracks } from '@/components/home/focus-tracks';
-import { LatestPosts, LatestPost } from '@/components/home/latest-posts';
-import { TopicGrid } from '@/components/home/topic-grid';
-
-const latestPosts: LatestPost[] = [
-  {
-    slug: 'html-css-handwritten-roadmap',
-    title: '从 0 开始补强 HTML/CSS：手撕题拆解路线',
-    summary:
-      '用面试高频手撕题，把布局、字体、间距这些基础一点一点吃掉。',
-    date: '2025-11-24',
-  },
-  {
-    slug: 'debounce-throttle-from-concept-to-implementation',
-    title: '防抖与节流：从概念到手写实现',
-    summary:
-      '不背模板，真正搞懂浏览器事件、时间轴和实现细节。',
-    date: '2025-11-23',
-  },
-  {
-    slug: 'cs61c-notes-intro',
-    title: 'CS61C / 底层知识：我为什么还在学体系结构',
-    summary:
-      '前端也需要理解 CPU、内存和性能，这一部分记录我在 CS61C 的学习笔记。',
-    date: '2025-11-22',
-  },
-];
+import { HomeHero } from '@/components/home/hero'
+import { FocusTracks } from '@/components/home/focus-tracks'
+import { LatestPosts, LatestPost } from '@/components/home/latest-posts'
+import { TopicGrid } from '@/components/home/topic-grid'
+import { getLatestPosts } from '@/lib/posts'
 
 const focusTracks = [
   {
@@ -45,7 +22,7 @@ const focusTracks = [
     label: 'CS61C / 底层知识',
     desc: '对计算机更底层的好奇心，CPU、指令集、缓存与性能。',
   },
-];
+]
 
 const topicBlocks = [
   {
@@ -68,9 +45,12 @@ const topicBlocks = [
     desc: '记录自己理解 pipeline、cache、ISA 的过程，偏备忘录 + 思维导图。',
     href: '/blog?topic=cs61c',
   },
-];
+]
 
 export default function HomePage() {
+  // 从 MDX 中读取最新 3 篇文章
+  const latestPosts = getLatestPosts(3) as LatestPost[]
+
   return (
     <main className="space-y-10">
       <HomeHero />
@@ -78,5 +58,5 @@ export default function HomePage() {
       <LatestPosts posts={latestPosts} />
       <TopicGrid items={topicBlocks} />
     </main>
-  );
+  )
 }

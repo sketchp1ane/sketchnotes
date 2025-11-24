@@ -1,0 +1,231 @@
+---
+title: '从 0 开始补强 HTML/CSS：用手撕题把基础吃干净'
+date: '2025-11-24'
+summary: '不再盯着 API 列表死记硬背，而是通过一组精心挑选的手撕题，把布局、字体、间距、响应式这些基础一点一点练扎实。'
+tags: ['html', 'css', 'handwriting', 'frontend']
+---
+
+之前我总觉得自己“懂 HTML/CSS”，直到真正遇到 **现场手撕页面** 的时候，才发现：
+
+- 要写一个**多行文本溢出省略号**，脑子一片空白
+- 要实现一个**九宫格布局**，总是对不齐
+- 写个卡片、列表、按钮，经常写着写着就变成一团乱麻
+
+后来我发现自己缺的不是“知识点”，而是**在纸上 / 空白文件里从 0 开始搭一个页面的能力**。
+
+所以我给自己定了一条路线：
+
+> 用手撕题系统补强 HTML/CSS，而不是“看完再说”。
+
+---
+
+# 1. 我为什么用“手撕题”来练基础？
+
+和看课程相比，手撕题有几个残忍但有效的地方：
+
+1. **没有现成代码可以抄**
+2. **没有设计稿，只有一句需求描述**
+3. **时间有限，暴露你真实的熟练度**
+
+它逼着我去关注一些平时会被忽略的细节：
+
+- 文本要不要换行？
+- 间距是 8px 还是 12px？
+- 边角是圆的还是直的？
+- hover 状态有什么反馈？
+
+这些东西其实就是一个前端的“基本功”。
+
+---
+
+# 2. 经典练习 1：多行文本溢出省略号
+
+> 需求：一段不确定长度的文案，最多展示三行，多余的部分用 `...` 省略。
+
+HTML 其实非常简单：
+
+```html
+<div class="multiline-ellipsis">
+  这里是一大段示例文本，这里是一大段示例文本，这里是一大段示例文本，
+  这里是一大段示例文本，这里是一大段示例文本，这里是一大段示例文本……
+</div>
+```
+
+关键在 CSS：
+
+```css
+.multiline-ellipsis {
+  width: 260px;
+  line-height: 1.5;
+  font-size: 14px;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+
+  overflow: hidden;
+}
+```
+
+这道题对我有几个帮助：
+
+- 强迫我记住 `-webkit-line-clamp` 的完整写法
+- 逼着我理解「单行省略」和「多行省略」的差异
+- 让我开始注意到 **`line-height`、`font-size`、`width` 之间的关系**
+
+---
+
+# 3. 经典练习 2：九宫格布局
+
+> 需求：实现一个 3×3 的九宫格，每个格子等宽等高，中间有间距。
+
+HTML 结构：
+
+```html
+<div class="grid">
+  <div class="item">1</div>
+  <div class="item">2</div>
+  <div class="item">3</div>
+  <div class="item">4</div>
+  <div class="item">5</div>
+  <div class="item">6</div>
+  <div class="item">7</div>
+  <div class="item">8</div>
+  <div class="item">9</div>
+</div>
+```
+
+Flex 版本的 CSS：
+
+```css
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 300px;
+  gap: 8px;
+}
+
+.item {
+  width: calc((100% - 8px * 2) / 3);
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  background: #f4f4f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+```
+
+这一题帮我梳理了：
+
+- `flex-wrap` + `gap` 的组合
+- `calc()` 和百分比宽度的配合
+- `aspect-ratio` 控制正方形的写法
+
+---
+
+# 4. 经典练习 3：一个“像样的卡片”
+
+> 需求：手写一个看起来“能上线”的卡片组件。
+
+我最开始写出来的卡片是这样的：
+
+```html
+<div class="card">
+  <h3>标题</h3>
+  <p>这里是一小段描述文案。</p>
+  <button>按钮</button>
+</div>
+```
+
+CSS 第一版很粗糙：
+
+```css
+.card {
+  border: 1px solid #ddd;
+  padding: 12px;
+  border-radius: 4px;
+}
+```
+
+后来我会慢慢叠加一些细节：
+
+```css
+.card {
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.04);
+}
+
+.card h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.card p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.card button {
+  border-radius: 999px;
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  font-size: 12px;
+}
+```
+
+我会一边调，一边对比一些优秀网站的卡片，去拆他们的：
+
+- 阴影强度和模糊值
+- 圆角大小
+- 文本层级（标题 / 描述 / 辅助信息）
+
+这比“把样式交给 UI 框架”更让我踏实。
+
+---
+
+# 5. 我是怎么安排练习节奏的？
+
+我后来给自己定了一个很简单的节奏：
+
+- 一天一小题，周末做一题稍大的
+- 题目都来源于实际面试或网上的真题
+- 每次练完，强制做一次复盘：
+
+复盘大概会写这么几行：
+
+- 这一题考的是什么？（布局 / 文本 / 表单 / 响应式……）
+- 我一开始卡在哪里？
+- 有没有更短 / 更语义化的写法？
+- 如果让我在白板 / 面试现场再写一遍，我的步骤会是什么？
+
+这些内容现在就会慢慢整理到 SketchNotes 里，  
+变成**下一次我可以查阅的“手撕题笔记库”**。
+
+---
+
+# 6. 这条路线带给我的改变
+
+最直接的变化是：
+
+- 我不再害怕“现场写一个布局”
+- 我写 CSS 不再乱试，而是有明确目标
+- 我开始能看懂设计稿背后的 spacing / hierarchy
+- 面对一个新组件，我会下意识先想：
+  > 它属于哪一类模式？我之前写过类似的吗？
+
+HTML/CSS 在很多人眼里是“简单部分”，  
+但对我来说，它现在反而是我最有安全感的一块。
+
+后面我会继续把常见的手撕题整理成系列文章，比如：
+
+- 文本溢出相关题目合集
+- 布局题（九宫格、宫格列表、左右布局）
+- 组件类题目（卡片、导航栏、列表项）
+
+等这些都比较完整之后，我再结合 JS 交互，继续把“手撕”这条路线走深一点。

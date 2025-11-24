@@ -1,59 +1,51 @@
-import Link from "next/link";
-
-const posts = [
-  {
-    slug: "html-css-from-scratch",
-    title: "从 0 开始补强 HTML/CSS：手撕题拆解路线",
-    description:
-      "用面试高频手撕题，把布局、字体、间距这些基础一口一口吃掉。",
-  },
-  {
-    slug: "debounce-throttle-handwriting",
-    title: "防抖与节流：从概念到手写实现",
-    description:
-      "不背模板，真正搞懂浏览器事件、时间轴和实现细节。",
-  },
-];
+// app/blog/page.tsx
+import Link from 'next/link'
+import { getAllPostsMeta } from '@/lib/posts'
 
 export default function BlogPage() {
+  const posts = getAllPostsMeta()
+
   return (
-    <main className="min-h-screen bg-white text-zinc-900 px-4 py-10">
-      <div className="mx-auto max-w-3xl space-y-8">
-        <header className="space-y-2">
-          <p className="text-xs text-zinc-500 uppercase tracking-[0.25em]">
-            BLOG
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight text-zinc-900">
+    <main className="min-h-screen bg-(--bg) text-(--text)">
+      <div className="mx-auto max-w-3xl space-y-10 px-6 py-12">
+        {/* Header */}
+        <header className="space-y-3">
+          <p className="text-xs tracking-[0.25em] text-(--subtle) uppercase">BLOG</p>
+          <h1 className="text-3xl font-semibold tracking-tight">
             所有笔记 · SketchNotes
           </h1>
-          <p className="text-sm text-zinc-600">
-            优先记录：手撕 HTML/CSS/JS、算法题解、CS61C 相关内容。先写再完美。
+          <p className="text-sm text-(--subtle)">
+            手撕 HTML/CSS/JS、算法题解、前端项目拆解、CS61C 学习记录。
           </p>
         </header>
 
-        <section className="space-y-4">
+        {/* Posts List */}
+        <section className="space-y-6">
           {posts.map((post) => (
-            <article
-              key={post.slug}
-              className="border border-zinc-200 rounded-xl p-4 hover:border-zinc-300 transition bg-white shadow-sm hover:shadow-md"
-            >
-              <Link href={`/blog/${post.slug}`}>
-                <h2 className="text-lg font-medium text-zinc-900 mb-1">
-                  {post.title}
-                </h2>
-              </Link>
-              <p className="text-sm text-zinc-600">{post.description}</p>
-            </article>
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="block">
+              <article className="flex min-h-[140px] flex-col justify-between rounded-2xl border border-(--border) bg-white px-6 py-5 shadow-[0_4px_12px_rgba(0,0,0,0.04)] transition-all duration-200 hover:-translate-y-[2px] hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)]">
+                <div className="space-y-2">
+                  <h2 className="text-lg leading-snug font-medium text-(--text)">
+                    {post.title}
+                  </h2>
+
+                  <p className="text-sm text-(--subtle)">{post.summary}</p>
+                </div>
+
+                <p className="mt-3 text-[11px] text-(--subtle)">{post.date}</p>
+              </article>
+            </Link>
           ))}
         </section>
 
+        {/* Back home */}
         <Link
           href="/"
-          className="text-xs text-zinc-500 hover:text-zinc-700 inline-flex items-center gap-1"
+          className="inline-flex items-center gap-1 text-xs text-(--subtle) hover:text-(--text)"
         >
           ← 回到首页
         </Link>
       </div>
     </main>
-  );
+  )
 }
