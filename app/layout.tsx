@@ -12,13 +12,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="zh-CN">
-      <body className="bg-(--bg)] text(--text) min-h-screen">
+      <body className="min-h-screen bg-(--bg) text-(--text)">
         {/* 页面最大宽度容器 */}
-        <div className="mx-auto max-w-3xl px-6 py-8">
+        <div className="mx-auto max-w-4xl px-6 py-10">
           <SiteHeader />
 
           {/* 页面内容 */}
-          <main className="mt-8">{children}</main>
+          <main className="mt-10">{children}</main>
         </div>
       </body>
     </html>
